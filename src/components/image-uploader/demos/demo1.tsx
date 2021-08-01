@@ -4,44 +4,28 @@ import {DemoBlock} from 'antd-mobile/src/demos/demo-block'
 import {FileItem} from '..'
 
 export default () => {
-  const [disabled, setDisabled] = useState(false)
   const [fileList, setFileList] = useState<FileItem[]>([
-    // {
-    //   url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-    //   // type: '',
-    //   // status: '',
-    // },
-    // {
-    //   url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-    //   // type: '',
-    //   // status: '',
-    // }
+    {
+      url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
+    },
   ])
 
-  function onBeforeUpload(file: File) {}
-
-  function onChange() {}
-
-  function onAfterRead(files: FileItem[]) {
+  function onChange(files: FileItem[]) {
     setFileList(files)
-    // if(files.length >= 2) {
-    //   setDisabled(true)
-    // }
   }
 
-  function onOversize(files: FileItem[]) {
-    alert(222)
-    console.log(files)
+  function onDelete(files: FileItem[], index: number) {
+    setFileList(files)
   }
 
   return (
     <>
       <DemoBlock title='基础用法'>
         <ImageUplader
-          deletable={false}
           fileList={fileList}
-          onAfterRead={onAfterRead}
-        ></ImageUplader>
+          onChange={onChange}
+          onDelete={onDelete}
+        />
       </DemoBlock>
     </>
   )
