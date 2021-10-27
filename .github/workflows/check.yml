@@ -25,8 +25,3 @@ jobs:
         run: yarn lint
       - name: Test
         run: yarn test
-      - name: Build and check bundle size
-        uses: preactjs/compressed-size-action@v2
-        with:
-          build-script: 'build'
-          pattern: './lib/umd/*.{js,css,html,json}'
