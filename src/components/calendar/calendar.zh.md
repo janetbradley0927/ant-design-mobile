@@ -16,16 +16,22 @@
 
 <code src="./demos/demo4.tsx"></code>
 
-<code src="./demos/demo5.tsx"></code>
-
 ## Calendar
 
 ### 属性
 
 | 属性 | 说明 | 类型 | 默认值 | 版本 |
 | --- | --- | --- | --- | --- |
-| allowClear | 是否允许再次点击后清除 | `boolean` | `true` |
+| visible | 显示隐藏 | `boolean` | `true` |
 | confirmText | 确认按钮文案 | `string` | `确认` |
+| popupClassName | 弹出层类名 | `string` | - |
+| popupStyle | 弹层容器的自定义样式 | `React.CSSProperties` | - |
+| popupBodyStyle | 容器内部自定义样式 | `React.CSSProperties` | - |
+| forceRender | 强制渲染内容，当传递 ref 时，会强制设为 true | `boolean` | `false` |
+| closeOnMaskClick | 点击背景蒙层后是否关闭 | `boolean` | `true` |
+| onClose | 关闭时触发 | `() => void` | - |
+| onMaskClick | 点击背景蒙层时触发 | `() => void` | - |
+| allowClear | 是否允许再次点击后清除 | `boolean` | `true` |
 | defaultValue | 默认选择的日期 | 同 `value` 属性 | - |
 | max | 可选择范围的最大值 | `Date` | - |
 | min | 可选择范围的最小值 | `Date` | - |
@@ -39,8 +45,6 @@
 | value | 选择的日期 | 单选模式下为 `Date \| null`，多选模式下为 `[Date, Date] \| null` | - |
 | weekStartsOn | 每周以周几作为第一天 | `'Monday' \| 'Sunday'` | `'Sunday'` |
 | renderDate | 自定义日期渲染 | `(date: Date) => ReactNode` | - | 5.28.0 |
-| usePopup | 是否使用 popup | `boolean` | `true` |
-| popupProps | popup 属性 | `参考 Popup 弹出层组件` | - |  |
 
 ### CSS 变量
 
@@ -52,6 +56,7 @@
 | --- | --- | --- |
 | jumpTo | 跳转至指定日期的区间 | `(page: Page \| ((page: Page) => Page)) => void` |
 | jumpToToday | 跳转至今日 | `() => void` |
+| getDateRange | 获取日期 | `[Date, Date]` |
 
 ```ts
 type Page = { month: number; year: number }

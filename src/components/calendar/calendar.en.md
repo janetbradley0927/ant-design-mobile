@@ -16,16 +16,22 @@ When the user needs to enter a date, he can select it in the pop-up date panel.
 
 <code src="./demos/demo4.tsx"></code>
 
-<code src="./demos/demo5.tsx"></code>
-
 ## Calendar
 
 ### Props
 
 | Name | Description | Type | Default | Version |
 | --- | --- | --- | --- | --- |
-| allowClear | Whether to allow clearing after another click. | `boolean` | `true` |
+| visible | To show or hide the Cclendar | `boolean` | `true` |
 | confirmText | The text of confirm button | `string` | `Confirm` |
+| popupClassName | The custom class name of the popup | `string` | - |
+| popupStyle | The custom style of the popup | `React.CSSProperties` | - |
+| popupBodyStyle | The custom style of the popup body | `React.CSSProperties` | - |
+| forceRender | Render content forcely，When ref is passed，always be true | `boolean` | `false` |
+| closeOnMaskClick | Whether to close after clicking the mask layer | `boolean` | `true` |
+| onClose | Triggered when closed | `() => void` | - |
+| onMaskClick | Triggered when the mask is clicked | `() => void` | - |
+| allowClear | Whether to allow clearing after another click. | `boolean` | `true` |
 | defaultValue | The default selected date or date range. | Same as `value` prop. | - |
 | max | Maximum value of a selectable range. | `Date` | - |
 | min | Minimum value of a selectable range. | `Date` | - | - |
@@ -39,8 +45,6 @@ When the user needs to enter a date, he can select it in the pop-up date panel.
 | value | The selected date or date range. | `Date \| null` when selection mode is "single". `[Date, Date] \| null` when selection mode is "range" | - |
 | weekStartsOn | Week starts on which day. | `'Monday' \| 'Sunday'` | `'Sunday'` |
 | renderDate | Custom date rendering. | `(date: Date) => ReactNode` | - | 5.28.0 |
-| usePopup | Whether to use popup | `boolean` | `true` |
-| popupProps | popup props | `Reference Popup Component` | - |  |
 
 ### CSS Variables
 
@@ -52,6 +56,7 @@ Not supported yet.
 | --- | --- | --- |
 | jumpTo | Jump to specified page | `(page: Page \| ((page: Page) => Page)) => void` |
 | jumpToToday | Jump to today's page | `() => void` |
+| getDateRange | get date | `[Date, Date]` |
 
 ```ts
 type Page = { month: number; year: number }
